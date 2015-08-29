@@ -18,7 +18,7 @@ Initial Thoughts
 * Ability to associate arbitrary state with a session, given a lifespan (i.e. Forever vs While Connected vs While Logged On). I have just found myself wanting to be able to do it from time to time. I guess this could be handled with the lifecycle callbacks anyway? 
 * Perhaps start by getting two clients to negotiate logon (ignoring compids, passwords, etc.) and then start heartbeating? Would be cool to get just that far to begin with.
 
-````
+```java
 Ordinals {
   private final ConcurrentMap<String, Integer> values = ;
   private final AtomicInteger next = new AtomicInteger(0);
@@ -74,4 +74,7 @@ switch (message.messageType().ordinal()) {
     ...
     break;
 }
-````
+```
+
+#### Comments
+* Maybe check this out: [MsgType](src/main/java/org/fix4j/engine/fix/MsgType.java)

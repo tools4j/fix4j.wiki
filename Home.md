@@ -6,7 +6,7 @@ Initial Thoughts
 * Persistence: Chronicle etc. for storing messages in queues?
 * Configure to use Heartbeat (as per standard FIX) or TestRequest
 * Java 8 for all the lambda goodness
-* How do we feel about "bags of tags" over typed specific messages
+* How do we feel about "bags of tags" over typed specific messages. I really don't find the typed messages that useful and they make it REALLY difficult to add custom tags, or modify standard messages in any way to accomodate 3rd parties who vary from the standard--which is pretty much everyone to some degree
 * Ability to readily switch on message types and tags:
  * Please, no more if (getMsgType().equals(...)) { ... }!
  * Perhaps use some way to convert message type to an integer for switching purposes?
@@ -14,5 +14,6 @@ Initial Thoughts
  * All this is much easier in Java 8 now
 * Fixed-widths possible for many fields such as sequence number, comp IDs, timestamps, etc.
 * Separate validation of wellformedness from content. QF conflates these two and it's rarely helpful
-* Listen for proper session status updates: disconnected; connected; logged off; logged on; ready for trading
+* Listen for proper session status updates: created, disconnected; connected; logged off; logged on; ready for trading
+* Ability to associate arbitrary state with a session, given a lifespan (i.e. Forever vs While Connected vs While Logged On). I have just found myself wanting to be able to do it from time to time. I guess this could be handled with the lifecycle callbacks anyway? 
 * Perhaps start by getting two clients to negotiate logon (ignoring compids, passwords, etc.) and then start heartbeating? Would be cool to get just that far to begin with.

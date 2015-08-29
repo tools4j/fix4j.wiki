@@ -1,7 +1,7 @@
 Initial Thoughts
 
-* Schedules: Daily and Weekly
-* Resets: Logon, Logoff, Daily
+* Connection Schedules for both Daily and Weekly simultaneously. I want to be able to say: Trading between 17:05 and 17:00, Sunday to Friday.
+* Sequence Resets at Logon, Successful Logoff, and Daily (many venues requires Daily).
 * Metrics gathering: Queue times, Round trip latency, Messages/sec, etc.
 * Persistence: Chronicle etc. for storing messages in queues?
 * Configure to use Heartbeat (as per standard FIX) or TestRequest

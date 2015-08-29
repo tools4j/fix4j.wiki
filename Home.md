@@ -46,6 +46,8 @@ Fix42MessageTypes {
   public static final int ExecutionReport = MessageType.ordinalOf("8")
 }
 
+final int SomeCustomMessage = MessageType.ordinalOf("U1234");
+
 Message {
     MessageType messageType();
 
@@ -66,6 +68,9 @@ switch (message.messageType().ordinal()) {
     ...
     break;
   case Fix42MessageTypes.ExecutionReport:
+    ...
+    break;
+  case SomeCustomMessage:
     ...
     break;
 }

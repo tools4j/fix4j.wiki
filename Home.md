@@ -11,38 +11,39 @@ Initial Thoughts
  * Please, no more if (getMsgType().equals(...)) { ... }!
  * Perhaps use some way to convert message type to an integer for switching purposes?
  * Perhaps ability to register for specific MessageTypes so the dispatching can be done inside the engine instead of application code? For example:
-    Ordinals {
-      private final ConcurrentMap<String, Integer> ordinals = ;
-      private final AtomicInteger next = new AtomicInteger(0);
+        Ordinals {
+          private final ConcurrentMap<String, Integer> ordinals = ;
+          private final AtomicInteger next = new AtomicInteger(0);
 
-      public int of(String s) {
-        Objects.requireNotNull(s);
-        return ordinals.computeIfAbsent(s, _ -> next.getAndIncrement());
-      }
-    }
+          public int of(String s) {
+            Objects.requireNotNull(s);
+            return ordinals.computeIfAbsent(s, _ -> next.getAndIncrement());
+          }
+        }
 
-    MessageType {
-      private static final Ordinals ordinals = new Ordinals();
+        MessageType {
+          private static final Ordinals ordinals = new Ordinals();
   
-      public static int ordinalOf(String messageType) {
-        return ordinals.of(messageType);
-      }
-    }
+          public static int ordinalOf(String messageType) {
+            return ordinals.of(messageType);
+          }
+        }
 
-    Fix42MessageTypes {
-      public static final int NewOrderSingle = MessageType.ordinalOf("D")
-      public static final int ExecutionReport = MessageType.ordinalOf("8")
-    }
+        Fix42MessageTypes {
+          public static final int NewOrderSingle = MessageType.ordinalOf("D")
+          public static final int ExecutionReport = MessageType.ordinalOf("8")
+        }
 
-    message = ...;
-    switch (message.messageType().ordinal()) {
-      case Fix42MessageTypes.NewOrderSingle:
-        ...
-        break;
-      case Fix42MessageTypes.ExecutionReport:
-        ...
-        break;
-    }
+        message = ...;
+        switch (message.messageType().ordinal()) {
+          case Fix42MessageTypes.NewOrderSingle:
+            ...
+            break;
+          case Fix42MessageTypes.ExecutionReport:
+            ...
+            break;
+        }
+
  * All this is much easier in Java 8 now
 * Fixed-widths possible for many fields such as sequence number, comp IDs, timestamps, etc.
 * Separate validation of wellformedness from content. QF conflates these two and it's rarely helpful

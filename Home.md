@@ -17,3 +17,56 @@ Initial Thoughts
 * Listen for proper session status updates: created, disconnected; connected; logged off; logged on; ready for trading
 * Ability to associate arbitrary state with a session, given a lifespan (i.e. Forever vs While Connected vs While Logged On). I have just found myself wanting to be able to do it from time to time. I guess this could be handled with the lifecycle callbacks anyway? 
 * Perhaps start by getting two clients to negotiate logon (ignoring compids, passwords, etc.) and then start heartbeating? Would be cool to get just that far to begin with.
+
+````
+Ordinals {
+  private final ConcurrentMap<String, Integer> ordinals = ;
+  private final AtomicInteger next = new AtomicInteger(0);
+
+  public int of(String s) {
+    Objects.requireNotNull(s);
+    return ordinals.computeIfAbsent(s, _ -> next.getAndIncrement());
+  }
+}
+
+MessageType {
+  private static final Ordinals ordinals = new Ordinals();
+
+  public static int ordinalOf(String messageType) {
+    return ordinals.of(messageType);
+  }
+  
+  public int ordinal() {
+    return ordinal;
+  }
+}
+
+Fix42MessageTypes {
+  public static final int NewOrderSingle = MessageType.ordinalOf("D")
+  public static final int ExecutionReport = MessageType.ordinalOf("8")
+}
+
+Message {
+    MessageType messageType();
+
+    boolean isSet(Tag tag);
+
+    String get(Tag tag);
+    void get(Tag tag, Consumer<String> consumer);
+
+    void set(Tag tag, String value);
+    void set(Tag tag, Supplier<String> supplier);
+
+    void copy(Tag tag, Message from);
+}
+
+message = ...;
+switch (message.messageType().ordinal()) {
+  case Fix42MessageTypes.NewOrderSingle:
+    ...
+    break;
+  case Fix42MessageTypes.ExecutionReport:
+    ...
+    break;
+}
+````

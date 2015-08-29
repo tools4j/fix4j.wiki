@@ -20,12 +20,12 @@ Initial Thoughts
 
 ````
 Ordinals {
-  private final ConcurrentMap<String, Integer> ordinals = ;
+  private final ConcurrentMap<String, Integer> values = ;
   private final AtomicInteger next = new AtomicInteger(0);
 
   public int of(String s) {
     Objects.requireNotNull(s);
-    return ordinals.computeIfAbsent(s, _ -> next.getAndIncrement());
+    return values.computeIfAbsent(s, _ -> next.getAndIncrement());
   }
 }
 

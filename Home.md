@@ -77,4 +77,4 @@ switch (message.messageType().ordinal()) {
 ```
 
 #### Comments
-* Maybe check this out: [MsgType.java](../blob/master/src/main/java/org/fix4j/engine/fix/MsgType.java)
+* Maybe check this out: [MsgType.java](../blob/master/src/main/java/org/fix4j/engine/fix/MsgType.java) with [MsgTypeTest.java](../blob/master/src/test/java/org/fix4j/engine/fix/MsgTypeTest.java)

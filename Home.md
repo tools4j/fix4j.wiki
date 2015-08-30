@@ -1,4 +1,4 @@
-Initial Thoughts
+#### Initial Thoughts
 
 * Connection Schedules for both Daily and Weekly simultaneously. I want to be able to say: Trading between 17:05 and 17:00, Sunday to Friday.
 * Sequence Resets at Logon, Successful Logoff, and Daily (many venues requires Daily).
@@ -76,5 +76,60 @@ switch (message.messageType().ordinal()) {
 }
 ```
 
-#### Comments
+#### My 2c
 * Maybe check this out: [MsgType.java](../blob/master/src/main/java/org/fix4j/engine/fix/MsgType.java) with [MsgTypeTest.java](../blob/master/src/test/java/org/fix4j/engine/fix/MsgTypeTest.java)
+* Taking up your thoughts around message:
+```java
+public interface Message extends TagBag {
+	MsgType msgType();
+}
+```
+```java
+public interface TagBag {
+    boolean isSet(FixTag tag);
+
+    String getString(FixTag tag);
+    void getString(FixTag tag, Consumer<? super String> consumer);
+    long getInt(LongTag tag);
+    void getInt(LongTag tag, IntConsumer consumer);
+    long getLong(LongTag tag);
+    void getLong(LongTag tag, LongConsumer consumer);
+    double getDouble(DoubleTag tag);
+    void getDouble(DoubleTag tag, DoubleConsumer consumer);
+    <T> T getObject(ObjectTag<T> tag);
+    <T> void getObject(ObjectTag<T> tag, Consumer<? super T> consumer);
+
+    void setString(FixTag tag, String value);
+    void setString(FixTag tag, Supplier<? extends String> supplier);
+    void setLong(LongTag tag, long value);
+    void setLong(LongTag tag, LongSupplier supplier);
+    <T> void setObject(ObjectTag<T> tag, T value);
+    <T> void setObject(ObjectTag<T> tag, Supplier<? extends T> supplier);
+
+    void copy(FixTag tag, TagBag from);
+}
+```
+* Another approach (maybe underneath or in addition to above)
+```java
+public interface TagStream {
+	/**
+	 * If a next tag exists, passes it with the associated value to the given consumer, returning {@code true}; else
+	 * returns {@code false}.
+	 *
+	 * @param consumer
+	 *            The consumer for the tag/value if found
+	 * @return {@code false} if no remaining tag existed upon entry to this method, else {@code true}.
+	 * @throws NullPointerException
+	 *             if the specified consumer is null
+	 */
+	boolean tryNextTag(TagValueConsumer consumer);
+}
+```
+```java
+public interface TagValueConsumer {
+	void accept(IntTag tag, int value);
+	void accept(LongTag tag, long value);
+	void accept(DoubleTag tag, double value);
+	void accept(FixTag tag, CharSequence value);
+}
+```
